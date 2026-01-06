@@ -1,0 +1,125 @@
+@import url(../../../styles.css);
+
+/* Fond général */
+.container {
+  background-color: var(--background);
+  min-height: 100vh;
+  padding: 20px;
+  color: var(--var(--white));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Entête */
+.header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: 100%;
+  padding: 10px;
+}
+
+.header img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* Filtres */
+.filters {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+  width: 684px;
+}
+
+.filter {
+  width: 100%;
+}
+
+/* Section Mes contacts */
+.contact-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 684px;
+  margin-bottom: 20px;
+}
+
+.contact-info h1 {
+  margin: 0;
+  font-size: 40px;
+}
+
+.contact-info .new-contact {
+  background-color: var(--btn-new);
+  color: var(--white);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 22px;
+  font-weight: bold;
+  width: 180px;
+}
+
+/* Grille des contacts */
+.contacts-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+  max-width: 684px;
+}
+
+/* Carte de contact */
+.contact-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background: var(--grey);
+  border-radius: 10px;
+  padding: 15px;
+  text-align: left;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  color: var(--fullblack);
+  gap: 12px;
+  width: 300px;
+  height: 50px;
+}
+
+.contact-card img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.contact-details p {
+  margin: 0;
+  font-size: 20px;
+}
+
+.contact-details p strong {
+  font-size: 22px;
+}
+
+@media (max-width: 760px) {
+
+  .filters,
+  .contact-info,
+  .contacts-grid,
+  app-search-bar {
+    width: 100%;
+    margin: auto;
+  }
+}

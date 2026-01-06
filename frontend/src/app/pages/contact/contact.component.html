@@ -1,0 +1,56 @@
+<div id="FormContact">
+    <div id="FormContactTop">
+        <h1>Nouveau contact</h1>
+        <div class="container--top--buttons">
+            <button routerLink="/home" type="button" class="button-danger">Annuler</button>
+            <button (click)="onSaveContact(myForm)" type="button" class="button-submit">Valider</button>
+        </div>
+    </div>
+    <form [formGroup]="myForm" (ngSubmit)="onSaveContact(myForm)">
+        <div class="contact-form--photo">
+            <img #img [src]="imagePreview" (click)="triggerFalseClick()" />
+            <input #fileInput type="file" accept="image/*" (change)="onFileSelected($event)">
+        </div>
+        <div class="contact-form--basic-info">
+            <input type="hidden" [value]="currentContact?.id" name="id">
+            <div class="form-group">
+                <div class="field">
+                    <label for="FirstName">Prénom :</label>
+                    <input type="text" name="FirstName" id="FirstName" required class="form-control"
+                        [value]="currentContact?.firstName" formControlName="firstName">
+                </div>
+                <div class="field">
+                    <label for="LastName">Nom :</label>
+                    <input type="text" name="LastName" id="LastName" class="form-control lastname"
+                        [value]="currentContact?.lastName" formControlName="lastName">
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="field">
+                    <label for="Email">E-mail :</label>
+                    <input type="text" name="Email" id="Email" class="form-control" [value]="currentContact?.email"
+                        formControlName="email">
+                </div>
+                <div class="field">
+                    <label for="Phone">Téléphone :</label>
+                    <input type="text" name="Phone" id="Phone" class="form-control" [value]="currentContact?.phone"
+                        formControlName="phone">
+                </div>
+                <div class="field">
+                    <label for="Address">Adresse :</label>
+                    <input type="text" name="Address" id="Address" class="form-control"
+                        [value]="currentContact?.address" formControlName="address">
+                </div>
+                <div class="categories-container">
+                    <button (click)="selectCategory(category.id)" *ngFor="let category of categories" class="button-category {{ (category == newCategory ? 'selected' : '') }}">{{ category.name }}</button>
+                </div>
+                  <div>
+                    <button type="button" class="button-submit" [routerLink]="['/categories']">Modifier</button>
+                  </div>
+                <div>
+                    <button class="button-danger" *ngIf="!isNewContact" (click)="onDeleteContact()">Supprimer</button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

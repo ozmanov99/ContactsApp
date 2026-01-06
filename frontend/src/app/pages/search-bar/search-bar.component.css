@@ -1,0 +1,41 @@
+/* Barre de recherche */
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 684px;
+    max-width: 684px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid white;
+    padding-bottom: 5px;
+    justify-content: center;
+}
+
+.search-bar input {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background: transparent;
+    font-size: 20px;
+    color: white;
+    outline: none;
+}
+
+.search-bar input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.search-bar .search-icon {
+    background: none;
+    border: none;
+    box-shadow: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: white;
+}
+
+@media (max-width: 760px) {
+    .search-bar {
+        width: 100%;
+    }
+}

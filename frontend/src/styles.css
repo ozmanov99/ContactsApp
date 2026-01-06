@@ -1,0 +1,63 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Kodchasan:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&family=Kumbh+Sans:wght,YOPQ@500,116&display=swap');
+
+:root {
+    --background: #468C46;
+    --white: #FFFFFF;
+    --grey: #D9D9D9CC;
+    --black: #12121333;
+    --fullblack: #121213;
+    --btn-submit: #0CAD3D;
+    --btn-danger: #AD2C0C;
+    --btn-cat: #AD450C;
+    --btn-cat-sel: #EB6C27;
+    --btn-new: #3498db;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--white);
+    font-family: "Kumbh Sans", sans-serif;
+}
+
+button, input, select {
+    font-family: 'Kumbh Sans', sans-serif;
+}
+
+button {
+    border-radius: 8px;
+    border: 0;
+    box-shadow: 0 0 4px var(--black);
+    padding: 8px 20px;
+    font-family: 'Kumbh Sans', sans-serif;
+    font-weight: bold;
+    color: var(--white);
+    cursor: pointer;
+    transition: all 0.5s ease;
+    font-size: 18px;
+}
+
+button:hover {
+    transform : scale(1.03);
+}
+
+.button-submit {
+    background-color: var(--btn-submit);
+}
+
+.button-danger {
+    background-color: var(--btn-danger);
+}
+
+.button-category {
+    background-color: var(--btn-cat);
+    width: 160px;
+}
+
+.button-category.selected {
+    background-color: var(--btn-cat-sel);
+}
+
+.lastname {
+    text-transform: uppercase;
+}

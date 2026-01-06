@@ -1,0 +1,135 @@
+@import url(/src/styles.css);
+
+:host {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 80vh;
+}
+
+form {
+    border-radius: 16px;
+    width: 564px;
+    height: 290px;
+    margin: auto;
+    background-color: var(--grey);
+    padding: 16px;
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    justify-content: space-between;
+    align-items: flex-start;
+    box-shadow: 0 0 48px var(--black);
+}
+
+.contact-form--photo {
+    width: 134px;
+    height: 134px;
+    padding: 8px;
+}
+
+.contact-form--photo img {
+    width: 96px;
+    height: 96px;
+    margin: 16px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.5s ease;
+}
+
+.contact-form--photo img:hover {
+    transform: scale(1.03);
+    opacity: 0.85;
+}
+
+.contact-form--basic-info {
+    width: 100%;
+    padding: 16px;
+    font-size: 18px;
+}
+
+input[type='file'] {
+    display: none;
+}
+
+#FormContactTop {
+    width: 564px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.container--top--buttons {
+    display: flex;
+    gap: 8px;
+}
+
+input {
+    background-color: transparent;
+    font-family: "Kumbh Sans", sans-serif;
+    border: 0;
+    border-bottom: 1px solid var(--fullblack);
+    padding-left: 8px;
+    width: -webkit-fill-available;
+}
+
+label {
+    color: var(--fullblack);
+    text-wrap-mode: nowrap;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 4px;
+    margin-bottom: 28px;
+}
+
+.form-group div.field {
+    display: flex;
+    gap: 8px;
+    justify-content: space-between;
+}
+
+.categories-container {
+    display: flex;
+    justify-content: space-around;
+    gap: 8px;
+    padding: 12px 0;
+}
+
+@media(max-width: 630px) {
+    #FormContact {
+        width: 100%;
+    }
+
+    #FormContactTop, form {
+        width: calc(100% - 48px);
+        margin: auto;
+    }
+
+    #FormContactTop {
+        text-align: center;
+        flex-direction: column;
+        margin-bottom: 16px;;
+    }
+
+    form {
+        flex-direction: column;
+        height: unset;
+        padding: 16px;
+    }
+
+    .contact-form--basic-info {
+        padding: unset;
+    }
+
+    .contact-form--photo {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+}

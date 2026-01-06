@@ -1,0 +1,141 @@
+@import url(/src/styles.css);
+
+:host {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 80vh;
+}
+
+form {
+    border-radius: 16px;
+    width: 564px;
+    height: 226px;
+    margin: auto;
+    background-color: var(--grey);
+    padding: 16px;
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    justify-content: space-between;
+    align-items: flex-start;
+    box-shadow: 0 0 48px var(--black);
+}
+
+.login-form-info {
+    width: 100%;
+    padding: 16px;
+    font-size: 18px;
+}
+
+input[type='file'] {
+    display: none;
+}
+
+#FormLoginTop {
+    width: 564px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+button {
+    border-radius: 8px;
+    border: 0;
+    box-shadow: 0 0 4px var(--black);
+    padding: 8px 20px;
+    font-family: 'Kumbh Sans', sans-serif;
+    font-weight: bold;
+    color: var(--white);
+    cursor: pointer;
+    transition: all 0.5s ease;
+    font-size: 18px;
+}
+
+button:hover {
+    transform: scale(1.03);
+}
+
+.button-submit {
+    background-color: var(--btn-submit);
+}
+
+.button-danger {
+    background-color: var(--btn-danger);
+}
+
+.button-confirm {
+    background-color: #0CAD3D;
+    width: 160px;
+}
+
+.button-return {
+    background-color: #a76655;
+    width: 160px;
+}
+
+input {
+    background-color: transparent;
+    font-family: "Kumbh Sans", sans-serif;
+    border: 0;
+    border-bottom: 1px solid var(--fullblack);
+    padding-left: 8px;
+    width: -webkit-fill-available;
+}
+
+label {
+    color: var(--fullblack);
+    text-wrap-mode: nowrap;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 4px;
+    margin-bottom: 35px;
+}
+
+.form-group div.field {
+    display: flex;
+    gap: 8px;
+    justify-content: space-between;
+}
+
+.button-container {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    padding: 10px;
+}
+
+@media(max-width: 630px) {
+    #FormLogin {
+        width: 100%;
+    }
+
+    #FormLoginTop,
+    form {
+        width: calc(100% - 48px);
+        margin: auto;
+    }
+
+    #FormLoginTop {
+        text-align: center;
+        flex-direction: column;
+        margin-bottom: 16px;
+        ;
+    }
+
+    form {
+        flex-direction: column;
+        height: unset;
+        padding: 16px;
+    }
+
+    .login-form-info {
+        padding: unset;
+    }
+}

@@ -1,0 +1,28 @@
+<div id="FormCategory">
+    <div id="FormCategoryTop">
+        <h1>Categories</h1>
+        <div class="container--top--buttons">
+            <button type="button" class="button-danger" (click)="goBack()">Retour</button>
+        </div>
+    </div>
+    <form (ngSubmit)="addCategory()">
+        <div class="form-group">
+            <label for="newCategory">Nouvelle catégorie :</label>
+            <input type="text" id="newCategory" [(ngModel)]="newCategory" name="newCategory" class="form-control" required>
+            <button type="submit" class="button-submit">Ajouter</button>
+        </div>
+    </form>
+    <div class="form-group" *ngIf="categories.length > 0">
+        <h2>Liste des catégories</h2>
+        <ul>
+            <li *ngFor="let category of categories; let i = index">
+                <div class="category-item">
+                    <span>{{ category.name }} <a></a></span>
+                    <input type="text" [(ngModel)]="categories[i].name" class="form-control" required>
+                    <button type="button" class="button-submit" (click)="modifyCategory(i)">Modifier</button>
+                    <button type="button" class="button-danger" (click)="removeCategory(i)">Supprimer</button>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>

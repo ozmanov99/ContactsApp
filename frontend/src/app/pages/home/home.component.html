@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacts App</title>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <img *ngIf="isLoggedIn" src="assets/Logout.png" alt="Power Icon" routerLink="/logout">
+            <img *ngIf="!isLoggedIn" src="assets/Login.png" alt="Power Icon" routerLink="/login">
+        </div>
+
+        <div class="filters">
+            <button class="filter button-category {{ selectedCategory === null ? 'selected' : '' }}" (click)="filterContacts(searchQuery, null)">Tous
+                (4)</button>
+            <button *ngFor="let category of categories" class="filter button-category {{ selectedCategory === category ? 'selected' : '' }}"
+                (click)="filterContacts(searchQuery, category)">{{ category.name }} ({{ categoriesLengths[category.name] }})</button>
+        </div>
+
+        <app-search-bar (searchEvent)="filterContacts($event, null)"></app-search-bar>
+
+        <div class="contact-info">
+            <h1>Mes contacts ({{ filteredContacts.length }})</h1>
+            <button class="new-contact button-new" routerLink="/contact">Nouveau</button>
+        </div>
+        <div class="contacts-grid">
+            <div class="contact-card" *ngFor="let contact of filteredContacts" (click)="goToDetail(contact.id)">
+                <img src="{{ auth.baseUrl }}/uploads/{{ contact.img != null && contact.img != '' && auth.isLoggedIn ? contact.img : 'default.png' }}"
+                    alt="Avatar">
+                <div class="contact-details">
+                    <p>{{ contact.firstName }}</p>
+                    <p><strong class="lastname">{{ contact.lastName }}</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

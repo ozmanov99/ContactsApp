@@ -1,0 +1,47 @@
+<div id="FormContact">
+    <div id="FormContactTop">
+        <h1>Infos contact</h1>
+        <div class="container--top--buttons">
+            <button type="button" class="button-danger" (click)="goBack()">Retour</button>
+            <button type="button" class="button-submit" routerLink="/contact/{{ contact?.id }}">Modifier</button>
+        </div>
+    </div>
+
+    <form *ngIf="contact">
+        <div class="contact-form--photo">
+            <img [src]="imagePreview" />
+
+            <input type="file" accept="jpg,png">
+        </div>
+
+        <div class="contact-form--basic-info">
+            <div class="form-group">
+                <div class="category-container">
+                    <button disabled type="button" class="button-orange category">{{ catName }}</button>
+                </div>
+                <div class="field">
+                    <label>Prénom :</label>
+                    <span>{{ contact?.firstName }}</span>
+                </div>
+                <div class="field">
+                    <strong><label>Nom :</label></strong>
+                    <strong><span class="lastname">{{ contact?.lastName }}</span></strong>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="field">
+                    <label>E-mail :</label>
+                    <span>{{ contact?.email }}</span>
+                </div>
+                <div class="field">
+                    <label>Téléphone :</label>
+                    <span>{{ contact?.phone }}</span>
+                </div>
+                <div class="field">
+                    <label>Addresse :</label>
+                    <span>{{ contact?.address }}</span>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
